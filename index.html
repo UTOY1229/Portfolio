@@ -861,7 +861,8 @@ if (previousFocus) previousFocus.focus();
       return target ? target.getBoundingClientRect().top + window.scrollY - headerHeight - 20 : 0;
     });
     let route = 0;
-    if (point >= stops[stops.length - 1]) route = journeyLinks.length - 1;
+    const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+    if (atPageEnd || point >= stops[stops.length - 1]) route = journeyLinks.length - 1;
     else for (let i = 0; i < stops.length - 1; i++) {
       if (point >= stops[i] && point < stops[i + 1]) {
         const span = Math.max(1, stops[i + 1] - stops[i]);
